@@ -3,14 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Redux Cookie Counter</title>
+    <title>Redux Product in Cart Counter</title>
   </head>
   <body>
     <main>
-      <h1>Cookie Counter</h1>
-      <button id="addCookie">Add Cookie</button>
-      <button id="removeCookie">Remove Cookie</button>
-      <h2 id="cookieCount"></h2>
+      <h1>Shopping Cart App</h1>
+      <h2>Add Products</h2>
+      <input id="productInput" type="text" placeholder="Write Product Name..."/>
+      <input id="prodPrice" type="number" placeholder="Enter Amount"/>
+      <button id="addProdBtn">Add Product</button>
+      
+      <br/>
+      <br/>
+      <br/>
+      <br/>
+      <h2>Products</h2>
+      <ul>
+      <li id="productList"></li>
+      </ul>
+      <br/>
+
+      <h2>Cart</h2>
+      <ul>
+      <li id="productsInCartList"></li>
+      </ul>
+
+      <p id="total"><strong>Total Rs.:</strong></p>
+      
     </main>
 
     <script type="module" src="/src/main.js"></script>

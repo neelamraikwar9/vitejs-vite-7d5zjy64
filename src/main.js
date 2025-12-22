@@ -1,75 +1,80 @@
 import { createStore } from 'redux';   
-import cookieReducer from './cookieReducer.js';
+import cartReducer from './cartReducer.js';
 
-const store = createStore(cookieReducer);
+const store = createStore(cartReducer, window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__());
 
 store.subscribe(() => {
-  console.log(store.getState())
-  updateCookieCount();
+  console.log(store.getState());
+  updateProductList();
+  updateCartList();
+  totalPrice();
 });
 
 
+const productInput = document.querySelector("#productInput");
+const prodPrice = document.querySelector("#prodPrice");
+const addProdBtn = document.querySelector("#addProdBtn"); 
+const productList = document.querySelector("#productList");
+const productsInCartList = document.querySelector("#productsInCartList");
+const total = document.querySelector("#total");
 
-// store.subscribe(() => updateCookieCount());
+const addProductAndPriceHandler = () => {
 
-// store.dispatch({ type: 'cookies/added' });
-// store.dispatch({ type: 'cookies/added' });
-// store.dispatch({ type: 'cookies/removed' });
+  const prodValue = productInput.value;
+  const priceValue = prodPrice.value;
 
-
-const addCookie = document.querySelector("#addCookie");
-const removeCookie = document.querySelector("#removeCookie");
-const cookieCount = document.querySelector("#cookieCount");
-
-
-const addCookieHandler = () => {
-  store.dispatch({type: "cookies/added"});   // whenever click happens on add cookie then we dispatch this action. 
+  if(prodValue && priceValue){
+    store.dispatch({ type: "ADD_TO_PRODUCTLIST", payload: {name: prodValue, price: priceValue}});
+  }
 }
 
-const removeCookieHandler = () => {
-store.dispatch({ type: 'cookies/removed' });
-}
+addProdBtn.addEventListener("click", addProductAndPriceHandler);
 
 
+  //  const addToCartHandler = (index) => {
+  //  store.dispatch({ type: "ADD_TO_CART", payload: index})
+  //  }    adding window in the starting of the function below same fun. 
 
-addCookie.addEventListener("click", addCookieHandler);
-removeCookie.addEventListener("click",removeCookieHandler);
+  window.addToCartHandler = (index) => {
+  store.dispatch({ type: "ADD_TO_CART", payload: index});
+   }
 
-//we have to show update in the view ; 
-
-const updateCookieCount = () => {
+const updateProductList = () => {
   const state = store.getState();
-  cookieCount.textContent = state.value; // state. value is because our key name is vlaue;
+  productList.innerHTML = state.products.map((prod, index) => {
+    return `<li>${prod.name} - Rs. ${prod.price} <button onClick="addToCartHandler(${index})">Add to Cart</button></li>`
+  }).join("");
+}
+updateProductList();
+
+window.removeProductHandler = (index) => {
+  store.dispatch({type: "REMOVE_FROM_CART", payload: index})
 }
 
-updateCookieCount();
+
+const updateCartList = () => {
+  const state = store.getState();
+  productsInCartList.innerHTML = state.cart.map((prod, index) => {
+    return `<li>${prod.name} - Rs. ${prod.price} <button onClick="removeProductHandler(${index})">Remove</button></li>`
+  }).join("");
+}
+
+updateCartList();
+
+const totalPrice = () => {
+  const state = store.getState();
+
+  const cart = state.cart || [];
+
+  const totalValue = cart.reduce((sum, item) => {
+    return sum + Number(item.price);
+  }, 0);
+
+  total.innerHTML = `<strong>Total: </strong> Rs. ${totalValue}`;
+
+
+  }
 
 
 
 
-
-
-
-
-
-
-
-
-// const cookieCount = document.getElementById('cookieCount');
-// const addCookie = document.getElementById('addCookie');
-// const removeCookie = document.getElementById('removeCookie');
-
-// const addCookieHandler = () => {
-//   store.dispatch({ type: 'cookies/added' });
-// };
-// const removeCookieHandler = () => {
-//   store.dispatch({ type: 'cookies/removed' });
-// };
-
-// addCookie.addEventListener('click', addCookieHandler);
-// removeCookie.addEventListener('click', removeCookieHandler);
-
-// function updateCookieCount() {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
-//   const state = store.getState();
-//   cookieCount.textContent = state.value;
-// }
